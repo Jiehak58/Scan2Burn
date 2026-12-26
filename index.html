@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan2Burn — Campus &amp; Library Health Literacy Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+</head>
+<body>
+
+  <!-- Top Header Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">S2B</span>
+        <div>
+          <h1>Scan2Burn</h1>
+          <p>Library Health Literacy Portal</p>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a href="simulator.html" class="btn-sim-nav">Body &amp; BMI Simulator</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (Two-Column on Laptop, Stacked on Mobile) -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-pill">Academic Library Health Literacy Initiative</span>
+        <h2>Scan Your Snack or Drink. Know How Long It Takes to Burn.</h2>
+        <p>
+          Check hidden sugars, full ingredients, diabetes-prevention tips, estimated exercise burn times, and simulate how snacks and drinks affect your body figure and BMI.
+        </p>
+
+        <!-- Search, QR Scanner & Simulator Controls -->
+        <div class="hero-search-row">
+          <input
+            type="text"
+            id="home-search-input"
+            placeholder="Search by product name or ID (e.g. Coca-Cola, Milo, S2B-001)..."
+            aria-label="Search products"
+          />
+          <button type="button" id="toggle-scanner-btn" class="btn-primary-hero">
+            Scan QR Code
+          </button>
+        </div>
+
+        <!-- Expandable Webcam / Mobile Camera QR Reader -->
+        <div id="scanner-panel" class="scanner-panel hidden">
+          <div class="scanner-header">
+            <strong>Scan a Scan2Burn Product QR Code</strong>
+            <button type="button" id="close-scanner-btn" class="btn-close-scan">Close</button>
+          </div>
+          <div id="qr-reader"></div>
+          <p id="scanner-status" class="scanner-status">
+            Allow camera access when prompted, or select any product card below.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Guide & Note Card -->
+      <div class="hero-steps-card">
+        <h3>How Scan2Burn Works</h3>
+        <ol class="steps-list">
+          <li><strong>1. Scan or Search:</strong> Scan a product QR label or pick an item from the campus catalogue below.</li>
+          <li><strong>2. Calculate Portions:</strong> Adjust servings (− / +) to view total calories and teaspoons of sugar.</li>
+          <li><strong>3. Compare &amp; Burn:</strong> Check estimated workout minutes and healthier low-sugar swaps.</li>
+          <li><strong>4. Simulate Your Body:</strong> Open the <strong>Body &amp; BMI Simulator</strong> to compare your figure, BMI, and fastest weight-gaining foods.</li>
+        </ol>
+    </div>
+  </section>
+
+  <!-- Campus Product Catalogue -->
+  <main class="catalogue-section">
+    <div class="catalogue-header">
+      <div>
+        <h3>Campus &amp; Library Product Catalogue</h3>
+        <p>Select an item to view its nutrition breakdown, ingredients, and exercise equivalents.</p>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="filter-group" id="category-filters">
+        <button type="button" class="filter-btn active" data-filter="all">All Items</button>
+        <button type="button" class="filter-btn" data-filter="drink">Drinks</button>
+        <button type="button" class="filter-btn" data-filter="snack">Snacks</button>
+        <button type="button" class="filter-btn" data-filter="zero">Zero Sugar</button>
+      </div>
+    </div>
+
+    <!-- Responsive Product Grid -->
+    <div id="catalogue-grid" class="catalogue-grid"></div>
+  </main>
+
+  <!-- Global Footer with Health Literacy Note -->
+  <footer class="site-footer">
+    <p><strong>Health Literacy Note:</strong> Nutritional figures, BMI simulations, and exercise burn times are educational estimates based on standard packaging labels and reference guidelines (MOH Malaysia &amp; WHO), not personalized medical advice.</p>
+    <p class="footer-sub">Scan2Burn • Library &amp; Information Science Health Literacy Prototype</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan2Burn — Product Nutrition &amp; Exercise</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Header Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">S2B</span>
+        <div>
+          <h1>Scan2Burn</h1>
+          <p>Library Health Literacy Portal</p>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <input type="text" id="quick-search" placeholder="Search product (e.g. Milo, Coke)..." aria-label="Quick product search" />
+          <div id="search-dropdown" class="search-dropdown hidden"></div>
+        </div>
+        <a href="index.html" class="btn-home">← Return Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Responsive Workspace (Two-Column on Laptop, Single-Column on Mobile) -->
+  <main class="workspace">
+    <!-- Left Column: Product Identity & Portion Control -->
+    <section class="product-card">
+      <span id="product-category" class="category-pill">Beverage</span>
+      <div class="image-frame">
+        <img id="product-image" src="" alt="Product Image" />
+      </div>
+      <h2 id="product-name">Loading product...</h2>
+      <p id="product-serving-label" class="serving-subtitle">1 Serving</p>
+
+      <div class="calorie-highlight">
+        <span id="sidebar-calories" class="cal-number">0</span>
+        <span class="cal-unit">kcal total</span>
+      </div>
+
+      <!-- Touch-Friendly Serving Adjuster -->
+      <div class="serving-control">
+        <span class="control-label">Portion / Servings</span>
+        <div class="stepper">
+          <button type="button" id="decrease-serving" aria-label="Decrease serving">−</button>
+          <span id="serving-count">1</span>
+          <button type="button" id="increase-serving" aria-label="Increase serving">+</button>
+        </div>
+      </div>
+
+      <p class="catalog-id">Catalog ID: <strong id="product-code">—</strong></p>
+    </section>
+
+    <!-- Right Column: 5-Tab Interactive Panel -->
+    <section class="detail-panel">
+      <!-- Navigation Tabs (Horizontally scrollable on mobile, single row on laptop) -->
+      <nav class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="calculate">Calculate</button>
+        <button type="button" class="tab-btn" data-tab="ingredients">Ingredients</button>
+        <button type="button" class="tab-btn" data-tab="exercise">Exercise</button>
+        <button type="button" class="tab-btn" data-tab="tips">Health Tips</button>
+        <button type="button" class="tab-btn" data-tab="sources">Scan &amp; Info</button>
+        <a href="index.html" class="tab-home-link">← Return Home</a>
+      </nav>
+
+      <!-- Tab 1: Calculate -->
+      <div id="tab-calculate" class="tab-content active">
+        <div class="panel-header">
+          <h3>Calorie &amp; Sugar Calculation</h3>
+          <span id="sugar-badge" class="status-badge">Sugar Level</span>
+        </div>
+
+        <div class="macro-grid">
+          <div class="macro-card primary">
+            <span class="macro-title">Calories</span>
+            <strong id="calc-calories">0 kcal</strong>
+            <small id="calc-serving-note">For 1 serving</small>
+          </div>
+          <div class="macro-card">
+            <span class="macro-title">Total Sugar</span>
+            <strong id="calc-sugar">0 g</strong>
+            <small id="calc-teaspoons">≈ 0 teaspoons</small>
+          </div>
+          <div class="macro-card">
+            <span class="macro-title">Carbohydrates</span>
+            <strong id="calc-carbs">0 g</strong>
+            <small>Energy source</small>
+          </div>
+          <div class="macro-card">
+            <span class="macro-title">Protein / Fat</span>
+            <strong id="calc-prot-fat">0g / 0g</strong>
+            <small>Per selected portion</small>
+          </div>
+        </div>
+
+        <div class="sugar-meter-box">
+          <div class="meter-labels">
+            <span>Daily Added Sugar Guideline Reference (50g WHO limit)</span>
+            <strong id="sugar-percent">0%</strong>
+          </div>
+          <div class="meter-track">
+            <div id="sugar-fill" class="meter-fill"></div>
+          </div>
+          <p id="sugar-warning-text" class="helper-note"></p>
+        </div>
+
+        <div class="note-box">
+          <strong>Note:</strong> Use the <strong>− / +</strong> portion buttons to recalculate values if you consume more than one serving. Percentage bar compares total sugar against the WHO 50g daily free-sugar reference.
+        </div>
+      </div>
+
+      <!-- Tab 2: Ingredients -->
+      <div id="tab-ingredients" class="tab-content">
+        <div class="panel-header">
+          <h3>Full Ingredients &amp; Label Breakdown</h3>
+        </div>
+        <div class="info-box">
+          <h4>Ingredient List</h4>
+          <p id="ingredients-list" class="body-text"></p>
+        </div>
+        <div class="info-box warning-tint">
+          <h4>Allergens &amp; Key Alerts</h4>
+          <p id="allergens-text" class="body-text"></p>
+        </div>
+        <div class="note-box">
+          <strong>Note:</strong> Ingredients are listed in descending order by weight as printed on standard product packaging. Always verify physical labels if you have severe food allergies.
+        </div>
+      </div>
+
+      <!-- Tab 3: Exercise -->
+      <div id="tab-exercise" class="tab-content">
+        <div class="panel-header">
+          <h3>Exercise Burn Equivalents</h3>
+          <span class="sub-note">Updates automatically with your serving count</span>
+        </div>
+
+        <div class="exercise-grid" id="exercise-cards"></div>
+
+        <div class="note-box">
+          <strong>Note:</strong> Estimated burn durations are calculated for an average 65 kg adult performing moderate-intensity activity. Actual energy expenditure varies depending on body weight, age, fitness level, and pace.
+        </div>
+      </div>
+
+      <!-- Tab 4: Health Tips -->
+      <div id="tab-tips" class="tab-content">
+        <div class="panel-header">
+          <h3>Diabetes Prevention &amp; Healthier Swaps</h3>
+        </div>
+
+        <div class="info-box">
+          <h4>Prevention Guidance</h4>
+          <p id="prevention-tip" class="body-text"></p>
+        </div>
+
+        <div class="swap-card">
+          <span class="swap-tag">Healthier Campus Alternative</span>
+          <h4 id="alt-name">—</h4>
+          <p id="alt-benefit" class="body-text"></p>
+        </div>
+
+        <div class="note-box">
+          <strong>Note:</strong> These tips are designed for general campus wellness and diabetes-prevention awareness. Consult a qualified healthcare professional or dietitian for individualized medical guidance.
+        </div>
+      </div>
+
+      <!-- Tab 5: Scan & Info -->
+      <div id="tab-sources" class="tab-content">
+        <div class="panel-header">
+          <h3>Verified Health Sources &amp; Quick Switch</h3>
+        </div>
+
+        <div class="info-box">
+          <h4>Trusted References (Library Curated)</h4>
+          <ul id="source-links" class="source-list"></ul>
+        </div>
+
+        <div class="info-box">
+          <h4>Test Another Sample Product</h4>
+          <div id="quick-product-buttons" class="sample-btn-row"></div>
+        </div>
+
+        <div class="note-box">
+          <strong>Note:</strong> Information sources are curated using academic library evaluation criteria prioritizing national health ministries and international public health agencies.
+        </div>
+      </div>
+
+     
+  <footer class="site-footer">
+    <p>Scan2Burn • Library &amp; Information Science Health Literacy Prototype • Verified References: MOH Malaysia &amp; WHO</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -107,22 +107,21 @@ const PRODUCT_CATALOG = {
     category: "Isotonic Drink",
     servingLabel: "1 Can (325ml)",
     image: "images/100plus.png",
-    calories: 88,
-    sugar: 21.0,
-    carbs: 21.0,
+    calories: 64,
+    sugar: 15.9,
+    carbs: 15.9,
     protein: 0,
     fat: 0,
-    ingredients: "Carbonated Water, Sucrose, Glucose, Citric Acid, Sodium Citrate, Sodium Chloride, Potassium Phosphate, Flavoring.",
-    allergens: "No major allergens listed. High added sugar content (about 5 teaspoons per 325ml can).",
-    tip: "One 325ml can has 21.0g of sugar, which uses 42% of the 50g daily added sugar limit from the WHO and Malaysian Dietary Guidelines, and 84% of the stricter 25g WHO target for extra health benefits. Isotonic drinks are meant to replace electrolytes during heavy exercise, so drinking them during sedentary study sessions adds unnecessary sugar.",
+    ingredients: "Carbonated Water, Sugars (Including 1% Glucose), Acidity Regulator (Citric Acid), Minerals (Sodium Citrate, Sodium Chloride, Potassium Phosphate, Calcium Phosphate), Flavourings, Preservative (Sodium Benzoate). Food additives used are derived from synthetic origin.",
+    allergens: "No major allergens listed on the label. Contains added sugar (about 3.8 teaspoons per 325ml can) and 146 mg of sodium.",
+    tip: "One 325ml can has 15.9 g of sugar (about 3.8 teaspoons), which uses 31.8% of the 50g daily added sugar limit from the WHO and Malaysian Dietary Guidelines, and 63.6% of the stricter 25g WHO target for extra health benefits. Even though this can carries the Pilihan Lebih Sihat (Healthier Choice) logo, isotonic drinks are made to replace electrolytes after heavy sweating—drinking them while sitting and studying still adds extra sugar.",
     alternativeName: "100PLUS Zero Sugar (325ml) or Plain Water",
-    alternativeBenefit: "0 kcal and 0 g sugar, saving about 20 minutes of brisk walking.",
+    alternativeBenefit: "0 kcal and 0 g sugar, saving about 14 minutes of brisk walking.",
     sources: [
       { label: "Ministry of Health Malaysia (MOH) - Malaysian Dietary Guidelines (Sugar Intake)", url: "https://www.moh.gov.my/" },
       { label: "World Health Organization (WHO) - Guideline: Sugars Intake for Adults and Children", url: "https://www.who.int/publications/i/item/9789241549028" }
     ]
   },
-
 
 "spritzer-mineral-600": {
     code: "S2B-005",
@@ -348,18 +347,18 @@ const PRODUCT_CATALOG = {
 
 "pama-bihun-60": {
     code: "S2B-018",
-    name: "Pama Instant Bihun (60g)",
+    name: "Pama Instant Bihun Clear Soup Flavour (55g)",
     category: "Instant Noodles",
-    servingLabel: "1 Pack (60g)",
+    servingLabel: "1 Pack (55g)",
     image: "images/pama.png",
-    calories: 212,
-    sugar: 3.5,
-    carbs: 44.0,
-    protein: 4.0,
-    fat: 2.2,
-    ingredients: "Rice Vermicelli (Rice Flour, Water), Seasoning Powder (Salt, Sugar, Garlic, Spices, Flavor Enhancers), Chili/Seasoning Oil (varies by flavor).",
-    allergens: "Check pack label for flavor-specific allergens (shrimp/fish, soy, or celery). Low in sugar (about 0.8 teaspoon per 60g pack).",
-    tip: "One 60g pack has 3.5g of sugar, which equals 7% of the 50g daily added sugar limit from the WHO and Malaysian Dietary Guidelines, and 14% of the stricter 25g WHO target for extra health benefits. Rice vermicelli (bihun) is lower in fat (2.2g) and calories (212 kcal, about 47 minutes of brisk walking) than deep-fried wheat instant noodles, making it a lighter pick—just use half the seasoning packet to lower sodium.",
+    calories: 202,
+    sugar: 1.7,
+    carbs: 40.4,
+    protein: 3.7,
+    fat: 2.7,
+    ingredients: "Rice Vermicelli: Rice (78%), Tapioca Starch. Seasoning: Salt, Sugar, Spices, Flavour Enhancer (Monosodium Glutamate, Disodium 5'-Ribonucleotides), Dried Spring Onion, Dextrose Monohydrate, Acidity Regulator (Citric Acid), Colour (Caramel Colour). Seasoning Oil: Palm Oil, Garlic. Chilli: Chilli Powder.",
+    allergens: "No major allergens listed on the label. Contains flavour enhancers (MSG, Disodium 5'-Ribonucleotides). Low in sugar (about 0.4 teaspoon per 55g pack), but contains 1,363 mg of sodium per pack.",
+    tip: "One 55g pack has only 1.7 g of sugar (about 0.4 teaspoon), which equals 3.4% of the 50g daily added sugar limit from the WHO and Malaysian Dietary Guidelines, and 6.8% of the stricter 25g WHO target for extra health benefits. Rice vermicelli (bihun) is lower in fat (2.7 g) and calories (202 kcal, about 45 minutes of brisk walking) than deep-fried wheat instant noodles, making it a lighter pick—just use half the seasoning packet to lower the 1,363 mg of sodium.",
     alternativeName: "Homemade Bihun Soup with Fresh Chicken & Cabbage",
     alternativeBenefit: "Low fat with much less sodium and higher protein.",
     sources: [
@@ -367,7 +366,6 @@ const PRODUCT_CATALOG = {
       { label: "World Health Organization (WHO) - Guideline: Sugars Intake for Adults and Children", url: "https://www.who.int/publications/i/item/9789241549028" }
     ]
   },
-
 
 "maggi-tomyam-80": {
     code: "S2B-019",
